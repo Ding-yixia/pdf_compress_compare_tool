@@ -1,0 +1,27 @@
+app:
+  name: PDFCore 压缩自动化测试工作台
+  language: zh_CN
+
+storage:
+  database_path: "C:/压缩自动化测试/pdfcore_desktop.sqlite"
+
+defaults:
+  source_dir: "C:/压缩自动化测试/原本的pdf文件"
+  pdfcore_dir: "C:/压缩自动化测试/PDFCore压缩之后的文档"
+  pdfelement_dir: "C:/压缩自动化测试/PDFElement压缩之后的文档"
+  run_name: "PDFCore 159 份 PDF 压缩效果对比"
+  run_label: "local_159_files"
+
+analysis:
+  # simple：只基于文件大小做压缩率、竞品、历史记录对比，适合你现在这 159 个文件先快速跑通。
+  # analysis：额外提取 PDF 结构估算指标，适合后续定位某些文件为什么倒退或落后竞品。
+  default_mode: analysis
+  max_files: 0
+  match_strategy: same_relative_path_then_filename
+  include_pdfelement: true
+
+ui:
+  start_page: new_run
+  compact_chart_size: 148
+  page_size: 200
+  show_analysis_details_by_default: true
